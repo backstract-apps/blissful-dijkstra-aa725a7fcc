@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: blissful-dijkstra-aa725a7fcc-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-3ed90e-coll-1033ef5df2bd45c0872c06da386bdc84/ # e.g. /infallible-naveen-... blissful-dijkstra-aa725a7fcc/
+  scaleTargetRef:
+    name: blissful-dijkstra-aa725a7fcc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: blissful-dijkstra-aa725a7fcc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

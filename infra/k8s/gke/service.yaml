@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: blissful-dijkstra-aa725a7fcc-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: blissful-dijkstra-aa725a7fcc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
